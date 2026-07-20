@@ -1,6 +1,7 @@
 import express, {Request, Response, Express} from "express"
 import mongoose from "mongoose";
 import dotenv from "dotenv"
+import path from "path";
 
 import student_route from "./routes/students.route"
 
@@ -14,8 +15,11 @@ app.use(express.json())
 
 //Rotes
 app.use('/api', student_route)
+app.use(express.static(path.resolve(__dirname,  "..", "client", 'dist')))
 
-
+app.use((req: Request, res: Response) => {
+        res.sendFile(path.resolve(__dirname,  "..", "client", 'dist', 'index.html'))
+})
 
 async function StartServer() {
     console.log("Подключение к базе данных...")

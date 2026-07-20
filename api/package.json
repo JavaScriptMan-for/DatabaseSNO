@@ -6,8 +6,9 @@
   "scripts": {
     "build": "tsc",
     "prod": "npm run build && node dist/server.js",
-    "start": "nodemon server.js",
-    "dev": "nodemon server.ts"
+    "server": "nodemon server.ts",
+    "client": "npm run dev --prefix ../client",
+    "start": "concurrently \"npm run server\" \"npm run client\""
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,8 @@
     "@types/mongoose": "^5.11.96",
     "@types/node": "^26.1.1",
     "@types/xlsx": "^0.0.35",
-    "nodemon": "^3.1.14"
+    "concurrently": "^10.0.3",
+    "nodemon": "^3.1.14",
+    "typescript": "^7.0.2"
   }
 }

@@ -87,8 +87,6 @@ export function addAchivements(path_str: string): Achievements | null {
 
     achievements[4].teaching_experience = getColumn(16, import_data)
 
-    console.log(achievements[4].has_rewards)
     return achievements
   
 }
-addAchivements('Александровская Анастасия Сергеевна_Forma.xlsx')

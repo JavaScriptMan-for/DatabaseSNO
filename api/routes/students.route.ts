@@ -5,7 +5,7 @@ const controller = new StudentsController()
 
 const router = Router()
 
-router.get("/get-students", controller.get_students.bind(controller))
+router.get("/get-students/:page", controller.get_students.bind(controller))
 router.post('/insert-students', controller.insert_students.bind(controller))
 
 export default router;
